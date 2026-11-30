@@ -8,7 +8,11 @@
 
 Used by the **receiver** to generate a presigned POST URL as a [curl config](https://everything.curl.dev/cmdline/configfile.html) file. This contains the `${filename}` [suffix](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html#:~:text=optionally%20add%20%24%7Bfilename%7D%20to%20the%20end) and can be used to upload multiple files in a directory.
 
-### install requirements
+### Requirements
+- python3 (tested with python 3.14)
+- boto3
+
+### Install requirements
 ```bash
 pip install --user boto3
 ```
@@ -50,17 +54,24 @@ Example:
   --data-type lipidomic > curl.conf
 ```
 
-Securely transfer the output file to the receiver.
+Securely transfer the `curl.conf` output file to the receiver.
 
 ## upload.sh
 
 Used by the **sender** to upload files to the receiving bucket.
 
+### Requirements
+- `bash`
+- `curl >= 7.81`
+- `find` with `print0` support
+
 ### Usage
-1. Obtain the `curl.conf` file from the receiver.
+1. Obtain the `curl.conf` file from the receiver and save to a location outside the source directory.
 2. Edit `upload.sh` to set `SOURCE_DIR` and `CURL_CONFIG`. 
 3. Run the script:
 
 ```
 bash upload.sh
 ```
+
+The expected output is a reported `HTTP 204` for each successful upload.
