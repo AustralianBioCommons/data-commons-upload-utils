@@ -1,14 +1,20 @@
 # data-commons-upload-utils
 
+## Roles
+- **receiver** — owns the S3 bucket & generates presigned URLs.
+- **sender** — is the source of the data, and runs the upload.
+
 ## issue-upload-config.py
 
-Used by the receiver to generate a presigned POST URL as a [curl config](https://everything.curl.dev/cmdline/configfile.html) file. This contains the `${filename}` [suffix](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html#:~:text=optionally%20add%20%24%7Bfilename%7D%20to%20the%20end) and can be used to upload multiple files in a directory.
+Used by the **receiver** to generate a presigned POST URL as a [curl config](https://everything.curl.dev/cmdline/configfile.html) file. This contains the `${filename}` [suffix](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html#:~:text=optionally%20add%20%24%7Bfilename%7D%20to%20the%20end) and can be used to upload multiple files in a directory.
 
 ### Make the script executable
-```chmod +x issue-upload-config.py```
+```bash
+chmod +x issue-upload-config.py
+```
 
 ### Usage
-```bash
+```
 usage: issue-upload-config.py [-h] --bucket BUCKET --profile PROFILE
                               [--expires-in SECONDS]
                               --upload-label UPLOAD_LABEL
@@ -30,11 +36,20 @@ options:
                         lipidomic
 ```
 
-Securely transfer the output to the receiver.
+Example:
+```
+./issue-upload-config.py \
+  --bucket abcd \
+  --profile MyProfile \
+  --upload-label 2026-11-30_MCCS_ACDC_Data_Transfer \
+  --data-type lipidomic > curl.conf
+```
+
+Securely transfer the output file to the receiver.
 
 ## upload.sh
 
-Used by the sender to upload files to the receiving bucket.
+Used by the **sender** to upload files to the receiving bucket.
 
 ### Usage
 1. Obtain the `curl.conf` file from the receiver.
