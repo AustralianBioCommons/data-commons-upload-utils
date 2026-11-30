@@ -5,7 +5,16 @@
 - **sender** — is the source of the data, and runs the upload.
 
 ```mermaid
-info
+usecase-beta
+direction LR
+actor Recipient
+actor Collaborator
+systemBoundary Transfer["S3 data transfer"]
+  Issue("Issue upload config")
+  Upload("Upload a folder")
+end
+Recipient --> Issue
+Collaborator --> Upload
 ```
 
 ## issue-upload-config.py
