@@ -1,2 +1,46 @@
 # data-commons-upload-utils
-Generate a presigned URL to upload data to S3 bucket.
+
+## issue-upload-config.py
+
+Used by the receiver to generate a presigned POST URL as a [curl config](https://everything.curl.dev/cmdline/configfile.html) file. This contains the `${filename}` [suffix](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html#:~:text=optionally%20add%20%24%7Bfilename%7D%20to%20the%20end) and can be used to upload multiple files in a directory.
+
+### Make the script executable
+```chmod +x issue-upload-config.py```
+
+### Usage
+```bash
+usage: issue-upload-config.py [-h] --bucket BUCKET --profile PROFILE
+                              [--expires-in SECONDS]
+                              --upload-label UPLOAD_LABEL
+                              --data-type DATA_TYPE
+
+Issue a presigned S3 POST as a curl config. By convention, files are uploaded
+to <bucket>/data/<upload-label>/<data-type>
+
+options:
+  -h, --help            show this help message and exit
+  --bucket BUCKET       S3 bucket name in ap-southeast-2
+  --profile PROFILE     AWS profile used to sign the upload
+  --expires-in SECONDS  POST validity in seconds (default: 604800)
+  --upload-label UPLOAD_LABEL
+                        Transfer folder under data/. Example convention:
+                        <YYYY-MM-DD>_<Study>_ACDC_Data_Transfer
+  --data-type DATA_TYPE
+                        Data type folder under the transfer. Example:
+                        lipidomic
+```
+
+Securely transfer the output to the receiver.
+
+## upload.sh
+
+Used by the sender to upload files to the receiving bucket.
+
+### Usage
+1. Obtain the `curl.conf` file from the receiver.
+2. Edit `upload.sh` to set `SOURCE_DIR` and `CURL_CONFIG`. 
+3. Run the script:
+
+```
+bash upload.sh
+```
