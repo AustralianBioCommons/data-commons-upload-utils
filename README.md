@@ -7,14 +7,14 @@
 ```mermaid
 usecase-beta
 direction LR
-actor Recipient
-actor Collaborator
+actor Receiver
+actor Sender
 systemBoundary Transfer["S3 data transfer"]
   Issue("Issue upload config")
   Upload("Upload a folder")
 end
-Recipient --> Issue
-Collaborator --> Upload
+Receiver --> Issue
+Sender --> Upload
 ```
 
 ## issue-upload-config.py
