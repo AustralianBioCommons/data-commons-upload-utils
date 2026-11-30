@@ -4,6 +4,10 @@
 - **receiver** — owns the S3 bucket & generates presigned URLs.
 - **sender** — is the source of the data, and runs the upload.
 
+```mermaid
+info
+```
+
 ## issue-upload-config.py
 
 Used by the **receiver** to generate a presigned POST URL as a [curl config](https://everything.curl.dev/cmdline/configfile.html) file. This contains the `${filename}` [suffix](https://docs.aws.amazon.com/boto3/latest/reference/services/s3/client/generate_presigned_post.html#:~:text=optionally%20add%20%24%7Bfilename%7D%20to%20the%20end) and can be used to upload multiple files in a directory.
