@@ -39,7 +39,10 @@ def main():
     # The caller appends the file field last, once per request.
     print("url =", json.dumps(post["url"]))
     for name, value in post["fields"].items():
-        print("form-string =", json.dumps(f"{name}={value}", ensure_ascii=False))
+        if name == "key":
+            print("expand-form-string =", json.dumps("key=" + prefix + "{{relative}}", ensure_ascii=False))
+        else:
+            print("form-string =", json.dumps(f"{name}={value}", ensure_ascii=False))
 
 
 if __name__ == "__main__":
